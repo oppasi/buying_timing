@@ -137,7 +137,7 @@ function render(){if(!D)return;updLab();var v=vals(),b=evalTier('buy'),p=evalTie
  if(b.all){st='매수';col='--buy';tk='buy'}else if(p.all){st='매수 준비';col='--prep';tk='prep'}else if(n.any){st='매수 금지';col='--ban';tk='ban'}else{st='대기';col='--neu';tk='prep'}
  if(!b.all&&!p.all&&!n.any&&v.some(function(x){return x==null})){st='값이 더 필요해요';col='--neu'}
  var t=evalTier(tk);el('stTxt').textContent=st;el('stTxt').style.color='var('+col+')';el('status').style.borderColor='var('+col+')';
- el('chips').innerHTML=b.r.map(function(x,i){var c=S.buy[i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NM()[i]+' '+OPS[c[0]]+' '+c[1]+'</span>'}).join('');
+ var ct=(!b.all&&p.all)?'prep':'buy',cr=evalTier(ct);el('chips').innerHTML=cr.r.map(function(x,i){var c=S[ct][i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NM()[i]+' '+OPS[c[0]]+' '+c[1]+'</span>'}).join('');
  el('vF').textContent=v[0]==null?'-':fmt(v[0],0);el('vP').textContent=D.price==null?'-':'$'+fmt(D.price);el('vG').textContent=v[1]==null?'-':sg(v[1])+'%';el('vR').textContent=v[2]==null?'-':fmt(v[2],1);
  [['inM',maE(),2],['mF',D.fng,0],['mP',D.price,2],['mR',D.rsi,1],['eV0',eCur(0),2],['eV1',eCur(1),2],['eV2',eCur(2),2]].forEach(function(q){if(document.activeElement!==el(q[0]))el(q[0]).value=q[1]==null?'':fmt(q[1],q[2])});
  el('asof').textContent=(D.asOf?'기준일 '+D.asOf+', ':'')+(D.src||'직접 입력값')+(D.mo!=null?', '+PD.n+'일선 수동 수정값 적용 중':'')+(D.fng!=null?' · 공포탐욕지수 '+(D.fs||'직접 입력')+(D.fa?' '+D.fa:''):'');
