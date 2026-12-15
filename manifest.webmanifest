@@ -1,0 +1,16 @@
+{
+  "name": "Buying Timing",
+  "short_name": "Buying Timing",
+  "description": "QQQ 매수 타이밍 대시보드 (공포탐욕지수 · 150일선 괴리 · 주봉 RSI)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1216",
+  "theme_color": "#0f1216",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
