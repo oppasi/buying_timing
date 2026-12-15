@@ -15,7 +15,7 @@ main{max-width:860px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
 #status{text-align:center;border-width:2px}
 #status .big{font-size:34px;font-weight:800;letter-spacing:-.5px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.chip{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}.chip.y{background:#2563eb;color:#fff}.chip.n{border:1.5px solid #f59e0b;color:#f59e0b}.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{padding:4px 10px;font-size:13px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}#ro{font-size:12px;color:var(--mu);margin-bottom:6px;min-height:18px}#charts{touch-action:pan-y;user-select:none}.mi{width:110px;font-size:20px;font-weight:700}.sm{padding:2px 8px;font-size:12px;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.chip{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}.chip.y{background:var(--buy);color:#fff}.chip.n{border:1.5px solid var(--ban);color:var(--ban)}.btns{display:flex;gap:6px;margin-bottom:8px}.btns button{padding:4px 10px;font-size:13px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)}#ro{font-size:12px;color:var(--mu);margin-bottom:6px;min-height:18px}#charts{touch-action:pan-y;user-select:none}.mi{width:110px;font-size:20px;font-weight:700}.sm{padding:2px 8px;font-size:12px;margin-left:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .kv{border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
 .kv .l{color:var(--mu);font-size:12px}.kv .v{font-size:22px;font-weight:700}
@@ -137,7 +137,7 @@ function render(){if(!D)return;updLab();var v=vals(),b=evalTier('buy'),p=evalTie
  if(b.all){st='매수';col='--buy';tk='buy'}else if(p.all){st='매수 준비';col='--prep';tk='prep'}else if(n.any){st='매수 금지';col='--ban';tk='ban'}else{st='대기';col='--neu';tk='prep'}
  if(!b.all&&!p.all&&!n.any&&v.some(function(x){return x==null})){st='값이 더 필요해요';col='--neu'}
  var t=evalTier(tk);el('stTxt').textContent=st;el('stTxt').style.color='var('+col+')';el('status').style.borderColor='var('+col+')';
- el('chips').innerHTML=t.r.map(function(x,i){var c=S[tk][i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NM()[i]+' '+OPS[c[0]]+' '+c[1]+'</span>'}).join('');
+ el('chips').innerHTML=b.r.map(function(x,i){var c=S.buy[i];return '<span class="chip '+(x?'y':'n')+'">'+(x?'✓ ':'✗ ')+NM()[i]+' '+OPS[c[0]]+' '+c[1]+'</span>'}).join('');
  el('vF').textContent=v[0]==null?'-':fmt(v[0],0);el('vP').textContent=D.price==null?'-':'$'+fmt(D.price);el('vG').textContent=v[1]==null?'-':sg(v[1])+'%';el('vR').textContent=v[2]==null?'-':fmt(v[2],1);
  [['inM',maE(),2],['mF',D.fng,0],['mP',D.price,2],['mR',D.rsi,1],['eV0',eCur(0),2],['eV1',eCur(1),2],['eV2',eCur(2),2]].forEach(function(q){if(document.activeElement!==el(q[0]))el(q[0]).value=q[1]==null?'':fmt(q[1],q[2])});
  el('asof').textContent=(D.asOf?'기준일 '+D.asOf+', ':'')+(D.src||'직접 입력값')+(D.mo!=null?', '+PD.n+'일선 수동 수정값 적용 중':'')+(D.fng!=null?' · 공포탐욕지수 '+(D.fs||'직접 입력')+(D.fa?' '+D.fa:''):'');
